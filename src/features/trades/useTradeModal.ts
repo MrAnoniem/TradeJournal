@@ -1,0 +1,65 @@
+// Formulierlogica: invoer, P&L-berekening, opslaan en screenshots.
+
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
+import type { Session } from '@supabase/supabase-js'
+import type { Trade, TradeForm } from '../../models/trade'
+import type { TradeScreenshot } from '../../models/screenshot'
+import { calculateFromForm, numberOrNull } from '../../utils/tradeCalculations'
+import { createTrade, updateTrade } from '../../services/tradeService'
+import { ALLOWED_SCREENSHOT_TYPES, deleteTradeScreenshot, listTradeScreenshots, MAX_SCREENSHOTS_PER_TRADE, MAX_SCREENSHOT_SIZE, uploadTradeScreenshots } from '../../services/screenshotService'
+import { toLocalInput } from '../../utils/formatters'
+
+// Beginwaarden voor een nieuw tradeformulier.
+const emptyForm = (): TradeForm => ({ trade_date: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16), instrument: '', direction: 'Long', entry_price: '', stop_loss: '', take_profit: '', exit_price: '', position_size: '', commission: '0', setup: '', notes: '' })
+// Zet bestaande tradegegevens terug naar formulierwaarden.
+const fromTrade = (t: Trade): TradeForm => ({ trade_date: toLocalInput(t.trade_date), instrument: t.instrument, direction: t.direction, entry_price: t.entry_price?.toString() ?? '', stop_loss: t.stop_loss?.toString() ?? '', take_profit: t.take_profit?.toString() ?? '', exit_price: t.exit_price?.toString() ?? '', position_size: t.position_size?.toString() ?? '', commission: (t.commission ?? 0).toString(), setup: t.setup ?? '', notes: t.notes ?? '' })
+
+export function useTradeModal(session: Session, trade: Trade | null, onClose: () => void, onSaved: () => Promise<void>) {
+  const [form, setForm] = useState<TradeForm>(() => trade ? fromTrade(trade) : emptyForm()), [saving, setSaving] = useState(false), [error, setError] = useState(''), [screenshots, setScreenshots] = useState<TradeScreenshot[]>([]), [pending, setPending] = useState<File[]>([]), [dragging, setDragging] = useState(false), [persistedId, setPersistedId] = useState<string | null>(trade?.id ?? null)
+  const inputRef = useRef<HTMLInputElement>(null), calc = useMemo(() => calculateFromForm(form), [form]);
+  const field = (k: keyof TradeForm, v: string) => setForm(c => ({ ...c, [k]: v }))
+  useEffect(() => {
+    if (!trade) return;
+    listTradeScreenshots(trade.id).then(setScreenshots).catch(() => setError('Screenshots konden niet worden geladen. Voer indien nodig de v4.1 SQL-migratie uit.'))
+  }, [trade])
+  const addFiles = (files: File[]) => {
+    setError('');
+    const valid = files.filter(f => ALLOWED_SCREENSHOT_TYPES.includes(f.type) && f.size <= MAX_SCREENSHOT_SIZE);
+    if (valid.length !== files.length) setError('Alleen PNG, JPG/JPEG of WEBP tot 5 MB per bestand zijn toegestaan.');
+    const room = Math.max(0, MAX_SCREENSHOTS_PER_TRADE - screenshots.length - pending.length);
+    setPending(p => [...p, ...valid.slice(0, room)]);
+    if (valid.length > room) setError(`Maximaal ${MAX_SCREENSHOTS_PER_TRADE} screenshots per trade.`)
+  }
+  const removeExisting = async (item: TradeScreenshot) => {
+    if (!confirm('Screenshot verwijderen?')) return;
+    try {
+      await deleteTradeScreenshot(item);
+      setScreenshots(s => s.filter(x => x.id !== item.id))
+    } catch (e) { setError(e instanceof Error ? e.message : 'Screenshot verwijderen mislukt') }
+  }
+  const save = async (e: FormEvent) => {
+    e.preventDefault();
+    if (calc.pnl === null) {
+      setError('Vul Entry, Exit en Positiegrootte in om P&L automatisch te berekenen.');
+      return
+    }
+    setSaving(true);
+    setError('');
+    const payload = { user_id: session.user.id, trade_date: new Date(form.trade_date).toISOString(), instrument: form.instrument.trim().toUpperCase(), direction: form.direction, entry_price: numberOrNull(form.entry_price), stop_loss: numberOrNull(form.stop_loss), take_profit: numberOrNull(form.take_profit), exit_price: numberOrNull(form.exit_price), position_size: numberOrNull(form.position_size), commission: Number(form.commission || 0), pnl: calc.pnl, r_multiple: calc.rMultiple, setup: form.setup.trim() || null, notes: form.notes.trim() || null };
+    try {
+      let saved: Trade;
+      if (persistedId) { saved = await updateTrade(persistedId, payload) } else {
+        saved = await createTrade(payload as Omit<Trade, 'id' | 'created_at'>);
+        setPersistedId(saved.id)
+      }
+      if (pending.length) {
+        const uploaded = await uploadTradeScreenshots(session.user.id, saved.id, pending);
+        setScreenshots(s => [...s, ...uploaded]);
+        setPending([])
+      }
+      await onSaved();
+      onClose()
+    } catch (e) { setError(e instanceof Error ? e.message : 'Opslaan mislukt') } finally { setSaving(false) }
+  }
+  return { form, field, saving, error, screenshots, pending, setPending, dragging, setDragging, inputRef, calc, addFiles, removeExisting, save }
+}

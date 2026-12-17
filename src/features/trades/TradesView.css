@@ -1,0 +1,69 @@
+.table-panel {
+  min-height: 0;
+  padding: 0;
+}
+.table-wrap {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+th,td {
+  padding: 15px 16px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 13px;
+}
+th {
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+tbody tr:hover {
+  background: var(--surface-2);
+}
+.direction {
+  padding: 5px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.direction.long {
+  background: color-mix(in srgb,var(--success) 12%,transparent);
+  color: var(--success);
+}
+.direction.short {
+  background: color-mix(in srgb,var(--danger) 12%,transparent);
+  color: var(--danger);
+}
+.action-cell {
+  display: flex;
+  gap: 7px;
+}
+.edit-button,.delete-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: transparent;
+}
+.edit-button {
+  border: 1px solid var(--border-strong);
+  color: var(--text-soft);
+}
+.delete-button {
+  border: 1px solid color-mix(in srgb,var(--danger) 30%,var(--border));
+  color: var(--danger);
+}
+.error-banner {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb,var(--danger) 45%,var(--border));
+  border-radius: 9px;
+  background: color-mix(in srgb,var(--danger) 10%,var(--surface));
+  color: var(--danger);
+}

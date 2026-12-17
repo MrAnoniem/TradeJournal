@@ -1,0 +1,20 @@
+.recent-list .recent-row {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+.recent-list .recent-row:hover {
+  background: var(--surface-2);
+}
+.recent-result {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.recent-result>.icon {
+  color: var(--muted-2);
+}

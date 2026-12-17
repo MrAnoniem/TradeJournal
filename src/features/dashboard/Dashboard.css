@@ -1,0 +1,94 @@
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 16px;
+}
+.stat-card,.panel {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 1px 0 rgba(255,255,255,.02);
+}
+.stat-card {
+  padding: 20px;
+}
+.stat-card span,.stat-card small {
+  display: block;
+  color: var(--muted);
+}
+.stat-card span {
+  font-size: 13px;
+}
+.stat-card strong {
+  display: block;
+  margin: 10px 0 6px;
+  font-size: 27px;
+  letter-spacing: -.04em;
+}
+.stat-card small {
+  font-size: 12px;
+}
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+.panel {
+  min-height: 280px;
+  padding: 22px;
+}
+.positive {
+  color: var(--success)!important;
+}
+.negative {
+  color: var(--danger)!important;
+}
+.empty-chart,.empty-state {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted-2);
+  text-align: center;
+}
+.empty-state.mini {
+  min-height: 180px;
+}
+.empty-state strong {
+  color: var(--text-soft);
+}
+.empty-state p {
+  max-width: 340px;
+  line-height: 1.55;
+}
+.small-primary {
+  margin-top: 8px;
+}
+.recent-list {
+  margin-top: 16px;
+}
+.recent-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.recent-row:last-child {
+  border-bottom: 0;
+}
+.recent-row div {
+  display: grid;
+  gap: 3px;
+}
+.recent-row span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.dashboard-calendar {
+  margin-top: 16px;
+  min-height: 0;
+}

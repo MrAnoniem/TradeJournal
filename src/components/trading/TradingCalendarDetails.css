@@ -1,0 +1,44 @@
+/* v4.1.1 — calendar trade details */
+.calendar-trades {
+  display: grid;
+  gap: 5px;
+  margin-top: 8px;
+}
+.calendar-trade-pill {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 7px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface-2);
+  color: var(--text-soft);
+  font-size: 10px;
+  text-align: left;
+  transition: border-color .15s ease,background .15s ease,transform .15s ease;
+}
+.calendar-trade-pill:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  transform: translateY(-1px);
+}
+.calendar-trade-pill>span {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.calendar-trade-pill>strong {
+  margin: 0!important;
+  font-size: 9px!important;
+  white-space: nowrap;
+}
+.calendar-more {
+  margin: 1px 0 0!important;
+  color: var(--muted)!important;
+  text-align: center;
+}

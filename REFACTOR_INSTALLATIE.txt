@@ -1,0 +1,13 @@
+TradeJournal v4.2 — architectuur-refactor (voorbereiding op v4.3)
+
+1. Pak deze ZIP uit: alle projectbestanden staan direct in de hoofdmap.
+2. Kopieer je bestaande lokale .env naar die hoofdmap.
+3. npm install
+4. npm run build
+5. npm run dev
+6. Test de bestaande functies. Geen nieuwe Supabase-migratie uitvoeren.
+7. Nog NIET direct naar GitHub pushen; volg eerst samen de controles.
+
+Lees ARCHITECTUUR.md om te zien wat de verschillende mappen doen.
+
+Let op: de DAL is frontendcode, Supabase RLS blijft noodzakelijk.

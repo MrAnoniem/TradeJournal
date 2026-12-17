@@ -1,0 +1,32 @@
+.big-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 28px;
+}
+.big-metrics div {
+  padding: 18px;
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+.big-metrics span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.big-metrics strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 26px;
+}
+.winbar {
+  height: 16px;
+  margin-top: 32px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb,var(--danger) 10%,var(--surface-2));
+}
+.winbar div {
+  height: 100%;
+  background: var(--success);
+}

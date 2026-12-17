@@ -1,0 +1,119 @@
+@media(max-width:1050px) {
+  .settings-grid,.weekly-grid {
+    grid-template-columns: 1fr;
+  }
+  .theme-options {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media(max-width:900px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: static;
+    height: auto;
+  }
+  .sidebar nav {
+    grid-template-columns: repeat(3,1fr);
+  }
+  .nav-item {
+    justify-content: center;
+  }
+  .sidebar-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .dashboard {
+    padding: 26px 20px;
+  }
+  .stats-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .plan-grid {
+    grid-template-columns: 1fr;
+  }
+  .plan-status-row {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+@media(max-width:650px) {
+  .sidebar nav {
+    grid-template-columns: repeat(2,1fr);
+  }
+  .dashboard-header,.week-hero,.calendar-toolbar {
+    flex-direction: column;
+  }
+  .dashboard-header {
+    align-items: stretch;
+  }
+  .dashboard-header .add-trade-button {
+    width: 100%;
+  }
+  .stats-grid,.theme-options {
+    grid-template-columns: 1fr;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .span-2 {
+    grid-column: auto;
+  }
+  .calendar-cell {
+    min-height: 70px;
+    padding: 5px;
+  }
+  .calendar-cell strong {
+    margin-top: 7px;
+    font-size: 9px;
+  }
+  .calendar-cell small {
+    display: none;
+  }
+  .trading-calendar.compact .calendar-cell {
+    min-height: 58px;
+  }
+  .screenshot-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .calculation-preview {
+    grid-template-columns: 1fr;
+  }
+  .modal {
+    padding: 20px;
+  }
+  .plan-hero {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .plan-progress {
+    width: 100%;
+    flex-basis: auto;
+  }
+  .plan-status-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .plan-card {
+    padding: 18px;
+  }
+  .rule-item {
+    grid-template-columns: 30px 1fr;
+  }
+  .rule-actions {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+  .accountability-note {
+    align-items: flex-start;
+  }
+  .chart-tooltip {
+    width: 160px;
+  }
+  .equity-chart-stage svg {
+    height: 230px;
+  }
+}

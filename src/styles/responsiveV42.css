@@ -1,0 +1,91 @@
+@media(max-width:1050px) {
+  .calendar-monthly-stats {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .performance-calendar .calendar-cell {
+    min-height: 105px;
+  }
+  .performance-calendar .calendar-cell-content strong {
+    font-size: 12px;
+  }
+}
+@media(max-width:760px) {
+  .performance-calendar-topbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .calendar-display-control select {
+    width: 100%;
+  }
+  .calendar-year-switcher {
+    width: 100%;
+  }
+  .calendar-year-switcher button {
+    flex: 1;
+  }
+  .performance-calendar .calendar-grid {
+    gap: 4px;
+  }
+  .performance-calendar .calendar-cell {
+    min-height: 78px;
+    padding: 5px;
+  }
+  .performance-calendar .calendar-cell .calendar-day {
+    width: 21px;
+    height: 21px;
+    font-size: 9px;
+  }
+  .performance-calendar .calendar-cell-content strong {
+    font-size: 9px;
+  }
+  .performance-calendar .calendar-cell-content small {
+    font-size: 8px;
+  }
+  .calendar-no-trades {
+    font-size: 8px;
+  }
+  .calendar-monthly-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .calendar-month-title {
+    min-width: 130px;
+  }
+  .calendar-month-title h2 {
+    font-size: 20px;
+  }
+}
+@media(max-width:520px) {
+  .performance-calendar .calendar-weekdays span {
+    font-size: 9px;
+    padding: 7px 2px;
+  }
+  .performance-calendar .calendar-grid {
+    gap: 2px;
+  }
+  .performance-calendar .calendar-cell {
+    min-height: 66px;
+    border-radius: 7px;
+  }
+  .performance-calendar .calendar-cell-content small,.performance-calendar .calendar-no-trades {
+    display: none;
+  }
+  .performance-calendar .calendar-cell-content strong {
+    font-size: 8px;
+  }
+  .calendar-monthly-stats {
+    grid-template-columns: 1fr;
+  }
+  .calendar-nav-arrow,.calendar-today-button {
+    width: 34px;
+    height: 34px;
+  }
+  .calendar-month-title {
+    min-width: 100px;
+  }
+  .calendar-month-title h2 {
+    font-size: 16px;
+  }
+  .performance-calendar.compact .calendar-cell {
+    min-height: 58px;
+  }
+}

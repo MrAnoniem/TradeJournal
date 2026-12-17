@@ -1,0 +1,83 @@
+/* Equity chart */
+.equity-chart-shell {
+  margin-top: 10px;
+}
+.equity-chart-stage {
+  position: relative;
+}
+.equity-chart-stage svg {
+  width: 100%;
+  height: 260px;
+  display: block;
+  overflow: visible;
+  touch-action: none;
+}
+.chart-gridline {
+  stroke: var(--border);
+  stroke-width: 1;
+  stroke-dasharray: 4 6;
+}
+.chart-axis-label {
+  fill: var(--muted-2);
+  font-size: 10px;
+}
+.equity-area {
+  fill: color-mix(in srgb,var(--primary) 14%,transparent);
+}
+.equity-line {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.equity-point {
+  fill: var(--surface);
+  stroke: var(--primary);
+  stroke-width: 2;
+  transition: r .12s ease;
+}
+.equity-point.active {
+  fill: var(--primary);
+}
+.hover-guide {
+  stroke: var(--primary);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  opacity: .55;
+}
+.chart-tooltip {
+  position: absolute;
+  z-index: 3;
+  width: 190px;
+  padding: 12px;
+  pointer-events: none;
+  transform: translate(-50%,-112%);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-size: 11px;
+}
+.chart-tooltip>strong,.chart-tooltip>span {
+  display: block;
+}
+.chart-tooltip>span {
+  margin: 3px 0 9px;
+  color: var(--muted);
+}
+.chart-tooltip div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 5px;
+}
+.chart-tooltip div span {
+  color: var(--muted);
+}
+.chart-footer {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 13px;
+}

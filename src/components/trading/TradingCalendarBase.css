@@ -1,0 +1,120 @@
+.calendar-toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+.calendar-toolbar h2 {
+  text-transform: capitalize;
+}
+.calendar-actions {
+  display: flex;
+  gap: 7px;
+}
+.icon-button,.icon-text-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--surface-2);
+  color: var(--text-soft);
+}
+.icon-button {
+  width: 36px;
+  height: 36px;
+}
+.icon-text-button {
+  gap: 7px;
+  padding: 8px 11px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.icon-button:hover,.icon-text-button:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.icon-text-button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+.calendar-month-summary {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.calendar-month-summary strong {
+  font-size: 16px;
+}
+.calendar-month-summary span {
+  color: var(--muted);
+  font-size: 11px;
+}
+.calendar-weekdays,.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7,1fr);
+}
+.calendar-weekdays span {
+  padding: 8px;
+  color: var(--muted-2);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+.calendar-cell {
+  position: relative;
+  min-height: 105px;
+  padding: 10px;
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  color: var(--text-soft);
+  transition: background .15s ease;
+}
+.calendar-cell:nth-child(7n) {
+  border-right: 0;
+}
+.calendar-cell.has-trades {
+  background: color-mix(in srgb,var(--primary) 3%,var(--surface));
+}
+.calendar-cell:hover {
+  background: var(--surface-2);
+}
+.calendar-cell .calendar-day {
+  display: inline-grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  font-size: 12px;
+}
+.calendar-cell.today .calendar-day {
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 800;
+}
+.calendar-cell strong {
+  display: block;
+  margin-top: 13px;
+  font-size: 13px;
+}
+.calendar-cell small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted-2);
+  font-size: 10px;
+}
+.calendar-cell.blank {
+  background: transparent;
+  opacity: .3;
+}
+.trading-calendar.compact .calendar-cell {
+  min-height: 82px;
+}
+.trading-calendar.compact .calendar-toolbar {
+  margin-bottom: 4px;
+}
+.trading-calendar.compact .calendar-month-summary {
+  margin-bottom: 10px;
+}

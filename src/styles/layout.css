@@ -1,0 +1,131 @@
+/* Hoofdlayout: zijmenu naast de actieve pagina. */
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 240px minmax(0,1fr);
+  background: var(--bg);
+}
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 22px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid var(--border);
+  background: var(--sidebar);
+}
+.logo-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 8px 20px;
+}
+.logo-row strong {
+  font-size: 14px;
+}
+.sidebar nav {
+  display: grid;
+  gap: 4px;
+}
+.nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
+  text-align: left;
+}
+.nav-item:hover {
+  background: var(--surface-2);
+  color: var(--text-soft);
+}
+.nav-item.active {
+  background: var(--primary-soft);
+  color: var(--text);
+}
+.nav-item.active .icon {
+  color: var(--primary);
+}
+.nav-divider {
+  height: 1px;
+  margin: 12px 8px;
+  background: var(--border);
+}
+.sidebar-footer {
+  display: grid;
+  gap: 10px;
+  padding: 14px 8px 0;
+  border-top: 1px solid var(--border);
+}
+.user-email {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+}
+.logout-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: left;
+}
+.logout-button:hover {
+  color: var(--danger);
+}
+.dashboard {
+  min-width: 0;
+  padding: 34px 38px 50px;
+}
+.dashboard-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+.eyebrow {
+  margin: 0 0 7px;
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .13em;
+}
+.dashboard-header h1,.panel h2 {
+  margin: 0;
+  letter-spacing: -.025em;
+}
+.dashboard-header h1 {
+  font-size: 30px;
+}
+.dashboard-subtitle,.muted {
+  color: var(--muted);
+}
+.dashboard-subtitle {
+  margin: 7px 0 0;
+  font-size: 13px;
+}
+.add-trade-button,.small-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 750;
+}
