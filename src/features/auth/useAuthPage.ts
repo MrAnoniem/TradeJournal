@@ -1,4 +1,4 @@
-// Beheert invoer en Supabase Auth voor het inlogscherm.
+// Handle form inputs and Supabase Auth on the login screen.
 
 import { useState } from 'react'
 import { supabase } from '../../lib/supabase'

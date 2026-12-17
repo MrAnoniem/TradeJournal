@@ -1,4 +1,4 @@
-// Datamodellen voor tradingplans, regels en volledigheid.
+// Data models for trading plans, rules, and completion.
 
 export type TradingPlanCategory = 'bias' | 'poi' | 'entry' | 'exit'
 

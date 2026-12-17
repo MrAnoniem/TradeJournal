@@ -1,4 +1,4 @@
-// React-controller voor de categorieën en het regelvenster.
+// Manage trading plan categories and the rule dialog.
 
 import { useState } from 'react'
 import type { Session } from '@supabase/supabase-js'

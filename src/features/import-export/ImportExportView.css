@@ -1,0 +1,59 @@
+.import-export-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+.import-card {
+  padding: 24px;
+}
+.export-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(170px,1fr));
+  align-items: end;
+  gap: 15px;
+  margin-top: 18px;
+}
+.import-fields {
+  max-width: 320px;
+  margin: 18px 0;
+}
+.import-drop {
+  border: 2px dashed var(--border-strong);
+  border-radius: 12px;
+  padding: 35px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  cursor: pointer;
+  background: var(--surface-2);
+  color: var(--text-soft);
+}
+.import-drop.dragging {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.mapping-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(180px,1fr));
+  gap: 11px;
+  margin: 16px 0 24px;
+}
+.import-card h3 {
+  margin: 20px 0 12px;
+}
+.import-status {
+  margin: 14px 0;
+  padding: 13px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  color: var(--text);
+}
+.import-card .table-wrap {
+  max-height: 350px;
+}
+.import-card .table-wrap td {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

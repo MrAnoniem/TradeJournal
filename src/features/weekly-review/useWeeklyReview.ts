@@ -1,4 +1,4 @@
-// Beheert weekselectie, reflecties laden/opslaan en de weekstatistieken.
+// Manage week selection, saved reviews, and weekly statistics.
 
 import { useEffect, useMemo, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
@@ -22,7 +22,7 @@ const shift = (date: Date, days: number) => {
 export function useWeeklyReview(session: Session, trades: Trade[]) {
   const [week, setWeek] = useState(() => monday(new Date())), [notes, setNotes] = useState(''), [loading, setLoading] = useState(false), [saving, setSaving] = useState(false), [message, setMessage] = useState('')
   const weekEnd = shift(week, 6), key = dateKey(week)
-  // Selecteert uitsluitend trades binnen de gekozen kalenderweek.
+  // Keep only trades from the selected calendar week.
   const weekTrades = useMemo(() => {
     const start = week.getTime(), end = shift(week, 7).getTime();
     return trades.filter(t => {

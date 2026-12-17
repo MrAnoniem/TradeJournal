@@ -1,4 +1,4 @@
-// Instellingen voor onder meer de kleurmodus.
+// Settings including light and dark themes.
 
 import type { Session } from '@supabase/supabase-js'
 import type { Theme } from '../../models/settings'

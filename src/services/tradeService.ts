@@ -1,11 +1,11 @@
-// Trade-service: combineert databasehandelingen zonder UI-code.
+// Trade service: coordinates data operations without UI code.
 
 import { fetchTradeScreenshotPaths, removeTradeScreenshotFiles, deleteTradeRecord } from '../dal/tradeRepository'
 
-// Bestaande publieke functies blijven bruikbaar in hooks en tradeformulieren.
+// Keep existing public functions available to hooks and forms.
 export { fetchTrades, createTrade, updateTrade } from '../dal/tradeRepository'
 
-// Verwijdert gekoppelde screenshots vóór het verwijderen van de trade zelf.
+// Remove linked screenshots before deleting the trade.
 export async function removeTrade(id: string) {
   const screens = await fetchTradeScreenshotPaths(id)
   if (screens?.length) {

@@ -1,4 +1,4 @@
-// Datamodel voor een aan een trade gekoppelde screenshot.
+// Data model for a screenshot linked to a trade.
 
 export type TradeScreenshot = {
   id: string

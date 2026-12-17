@@ -1,4 +1,4 @@
-// DAL: databaseverzoeken voor de wekelijkse reviews.
+// DAL: Handles weekly review database queries.
 
 import { supabase } from '../lib/supabase'
 import type { WeeklyReview } from '../models/weeklyReview'

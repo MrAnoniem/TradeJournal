@@ -1,4 +1,4 @@
-// Startpunt dat de React-app aan de HTML-pagina koppelt.
+// Mounts the React application into the HTML entrypoint.
 
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'

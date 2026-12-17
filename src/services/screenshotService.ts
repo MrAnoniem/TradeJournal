@@ -1,15 +1,15 @@
-// Leest, uploadt en verwijdert screenshots via Supabase Storage.
+// Read, upload, and delete screenshots in Supabase Storage.
 
 import type { TradeScreenshot } from '../models/screenshot'
 import { fetchScreenshotRows, signScreenshotPath, storeScreenshot, insertScreenshotRow, removeScreenshotFromStorage, removeScreenshotRow, cleanupFailedScreenshot } from '../dal/screenshotRepository'
 
-// Opslaginstellingen en toegestane bestandstypen.
+// Storage settings and allowed file types.
 export { SCREENSHOT_BUCKET } from '../lib/storageConfig'
 export const MAX_SCREENSHOT_SIZE = 5 * 1024 * 1024
 export const MAX_SCREENSHOTS_PER_TRADE = 5
 export const ALLOWED_SCREENSHOT_TYPES = ['image/png', 'image/jpeg', 'image/webp']
 
-// Maakt tijdelijke links voor screenshots in de privé-bucket.
+// Create signed URLs for screenshots in the private bucket.
 export async function listTradeScreenshots(tradeId: string) {
   const items = await fetchScreenshotRows(tradeId)
   return Promise.all(items.map(async item => {
@@ -20,7 +20,7 @@ export async function listTradeScreenshots(tradeId: string) {
 
 function safeName(name: string) { return name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]/g, '-').replace(/-+/g, '-').slice(-100) }
 
-// Slaat eerst het bestand op en registreert daarna de metadata.
+// Upload the file before saving its metadata.
 export async function uploadTradeScreenshots(userId: string, tradeId: string, files: File[]) {
   const uploaded: TradeScreenshot[] = []
   for (const file of files) {

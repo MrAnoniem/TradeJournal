@@ -1,4 +1,4 @@
-// React-hook die trades laadt en synchroniseert met de interface.
+// React hook that loads trades and updates the UI.
 
 import { useCallback, useEffect, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
@@ -7,7 +7,7 @@ import { fetchTrades, removeTrade } from '../services/tradeService'
 
 export function useTrades(session: Session | null) {
   const [trades, setTrades] = useState<Trade[]>([]), [loading, setLoading] = useState(false), [error, setError] = useState('')
-  // Haalt de actuele trades opnieuw op uit Supabase.
+  // Reload the latest trades from Supabase.
   const reload = useCallback(async () => {
     if (!session) return;
     setLoading(true);
@@ -15,7 +15,7 @@ export function useTrades(session: Session | null) {
     try { setTrades(await fetchTrades()) } catch (e) { setError(e instanceof Error ? e.message : 'Onbekende fout') } finally { setLoading(false) }
   }, [session])
   useEffect(() => { reload() }, [reload])
-  // Verwijdert een trade na bevestiging en werkt de lijst bij.
+  // Delete a confirmed trade and refresh the list.
   const deleteTrade = async (id: string) => {
     if (!confirm('Weet je zeker dat je deze trade wilt verwijderen?')) return;
     try {

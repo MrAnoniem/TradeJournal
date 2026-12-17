@@ -1,4 +1,4 @@
-// Formulier voor het toevoegen of bewerken van een tradingregel.
+// Form for creating or editing a trading rule.
 
 import type { TradingPlanCategory, TradingPlanRule, TradingPlanRuleInput } from '../../../models/tradingPlan'
 import { useRuleModal } from './useRuleModal'

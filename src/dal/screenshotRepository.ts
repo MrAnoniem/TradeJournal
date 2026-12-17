@@ -1,4 +1,4 @@
-// DAL: Supabase Storage en metadata voor screenshots.
+// DAL: Handles screenshot files and metadata in Supabase.
 
 import { supabase } from '../lib/supabase'
 import { SCREENSHOT_BUCKET } from '../lib/storageConfig'
@@ -35,7 +35,7 @@ export async function removeScreenshotRow(id: string) {
   if (error) throw error
 }
 
-// Compensatie bij metadatafout: behoud de oorspronkelijke best-effort cleanup.
+// If metadata saving fails, attempt to clean up the uploaded file.
 export async function cleanupFailedScreenshot(path: string) {
   await supabase.storage.from(SCREENSHOT_BUCKET).remove([path])
 }

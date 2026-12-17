@@ -1,4 +1,4 @@
-// Service-laag: bestaande API naar de DAL, zodat aanroepers niet veranderen.
+// Service layer: preserves the existing API while using the DAL.
 
 export {
   fetchActiveTradingPlan,

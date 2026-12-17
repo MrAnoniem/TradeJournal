@@ -1,4 +1,4 @@
-// Berekent weergavewaarden uit de bestaande tradegegevens.
+// Derive displayed statistics from existing trade data.
 
 import type { Stats, Trade } from '../../models/trade'
 

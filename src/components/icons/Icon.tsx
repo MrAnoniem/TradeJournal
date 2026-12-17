@@ -1,4 +1,4 @@
-// De centrale verzameling iconen die de interface gebruikt.
+// Shared icon collection for the interface.
 
 import type { ReactNode } from 'react'
 export type IconName = 'dashboard' | 'trades' | 'statistics' | 'calendar' | 'plan' | 'weekly' | 'settings' | 'plus' | 'chevron-left' | 'chevron-right' | 'sun' | 'moon' | 'upload' | 'image' | 'trash' | 'edit' | 'logout' | 'check' | 'save' | 'today'

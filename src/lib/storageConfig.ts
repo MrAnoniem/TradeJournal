@@ -1,4 +1,4 @@
-// Gedeelde opslagconfiguratie voor screenshots.
-// De beveiliging van deze privé-bucket blijft in Supabase Storage policies.
+// Shared screenshot storage configuration.
+// Supabase Storage policies enforce access to this private bucket.
 
 export const SCREENSHOT_BUCKET = 'trade-screenshots'

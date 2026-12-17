@@ -1,4 +1,4 @@
-// DAL: databaseverzoeken voor tradingplans en regels.
+// DAL: Handles trading plans and rule queries.
 
 import { supabase } from '../lib/supabase'
 import type { TradingPlan, TradingPlanRule, TradingPlanRuleInput } from '../models/tradingPlan'

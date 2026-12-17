@@ -1,8 +1,8 @@
-// Maandberekeningen, aggregaties en interacties van de kalender.
+// Calendar totals, date calculations, and interactions.
 
 import { useMemo, useState } from 'react'
-import type { Trade } from '../../models/trade'
-import { money } from '../../utils/formatters'
+import type { Trade } from '../../../models/trade'
+import { money } from '../../../utils/formatters'
 
 export type DisplayMode = 'pnl' | 'r' | 'count'
 type DayTrades = { pnl: number; count: number; r: number; rCount: number; trades: Trade[] }
@@ -18,7 +18,7 @@ function dayKey(date: Date) {
 function tradeDayKey(value: string) { return dayKey(new Date(value)) }
 function average(values: number[]) { return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null }
 
-export function useTradingCalendar(trades: Trade[], compact: boolean, onTradeClick?: (trade: Trade) => void) {
+export function useTradingCalendar(trades: Trade[], compact: boolean, onTradeClick?: (trade: Trade) => void, currency = 'EUR') {
   const [visibleMonth, setVisibleMonth] = useState(() => monthStart(new Date()))
   const [displayMode, setDisplayMode] = useState<DisplayMode>('pnl')
   const [selectedDay, setSelectedDay] = useState<{ date: Date; value: DayTrades } | null>(null)
@@ -26,7 +26,7 @@ export function useTradingCalendar(trades: Trade[], compact: boolean, onTradeCli
   const month = visibleMonth.getMonth()
   const today = new Date()
 
-  // Groepeert trades per kalenderdag inclusief P&L en R.
+  // Group trades by date, including P&L and R.
   const allByDay = useMemo(() => {
     const map = new Map<string, DayTrades>()
     trades.forEach(trade => {
@@ -64,7 +64,7 @@ export function useTradingCalendar(trades: Trade[], compact: boolean, onTradeCli
   const averageWin = average(winningTrades)
   const averageLoss = average(losingTrades)
 
-  // Berekent op welke weekdag de maandweergave begint.
+  // Find the weekday on which the month starts.
   const first = new Date(year, month, 1)
   const offset = (first.getDay() + 6) % 7
   const gridStart = new Date(year, month, 1 - offset)
@@ -81,7 +81,7 @@ export function useTradingCalendar(trades: Trade[], compact: boolean, onTradeCli
 
   const selectYear = (nextYear: number) => setVisibleMonth(current => new Date(nextYear, current.getMonth(), 1))
   const goToday = () => setVisibleMonth(monthStart(new Date()))
-  // Eén trade opent direct; meerdere tonen eerst het dagoverzicht.
+  // Open one trade directly; show a day summary for multiple trades.
   const openDay = (date: Date, value: DayTrades) => {
     if (!onTradeClick) return
     if (value.trades.length === 1) onTradeClick(value.trades[0])
@@ -91,7 +91,7 @@ export function useTradingCalendar(trades: Trade[], compact: boolean, onTradeCli
   const cellValue = (value: DayTrades) => {
     if (displayMode === 'count') return `${value.count} ${value.count === 1 ? 'trade' : 'trades'}`
     if (displayMode === 'r') return value.rCount ? `${value.r >= 0 ? '+' : ''}${value.r.toFixed(2)}R` : '—'
-    return money(value.pnl)
+    return money(value.pnl, currency)
   }
   const cellTone = (value: DayTrades) => {
     if (displayMode === 'count' || (displayMode === 'r' && !value.rCount)) return 'neutral'

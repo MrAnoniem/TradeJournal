@@ -1,11 +1,15 @@
-// Datamodellen voor trades, het formulier en de pagina’s.
+// Data models for trades, forms, and views.
 
 export type Direction = 'Long' | 'Short'
-export type View = 'dashboard' | 'trades' | 'statistics' | 'calendar' | 'trading-plan' | 'weekly-review' | 'settings'
+export type View = 'dashboard' | 'trades' | 'statistics' | 'calendar' | 'trading-plan' | 'weekly-review' | 'settings' | 'accounts' | 'import-export'
 
 export type Trade = {
   id: string
   user_id: string
+  account_id: string
+  import_fingerprint?: string | null
+  import_source?: string
+  external_trade_id?: string | null
   created_at: string
   trade_date: string
   instrument: string
@@ -23,6 +27,8 @@ export type Trade = {
 }
 
 export type TradeForm = {
+  account_id: string
+  tag_ids: string[]
   trade_date: string
   instrument: string
   direction: Direction

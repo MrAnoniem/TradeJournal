@@ -1,4 +1,4 @@
-// Beheert invoer en opslaan van een tradingplanregel.
+// Manage input and saving of a trading plan rule.
 
 import { useEffect, useState, type FormEvent } from 'react'
 import type { TradingPlanCategory, TradingPlanRule, TradingPlanRuleInput } from '../../../models/tradingPlan'

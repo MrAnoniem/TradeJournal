@@ -1,4 +1,4 @@
-// React-hook voor een tradingplan, regels en voortgang.
+// React hook for trading plans, rules, and progress.
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
@@ -29,7 +29,7 @@ export function useTradingPlan(session: Session | null) {
 
   useEffect(() => { reload() }, [reload])
 
-  // Elke categorie met een actieve regel telt voor 25%.
+  // Each category with an active rule contributes 25%.
   const completeness = useMemo<PlanCompleteness>(() => {
     const completed = Object.fromEntries(categories.map(category => [category, rules.some(rule => rule.category === category && rule.enabled)])) as Record<TradingPlanCategory, boolean>
     const count = categories.filter(category => completed[category]).length

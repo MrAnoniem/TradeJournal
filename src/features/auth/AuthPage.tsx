@@ -1,4 +1,4 @@
-// Scherm voor aanmelden en inloggen via Supabase Auth.
+// Sign-up and sign-in screen using Supabase Auth.
 
 import { useAuthPage } from './useAuthPage'
 export function AuthPage() {

@@ -1,0 +1,46 @@
+TRADEJOURNAL v4.3 — INSTALLATIE (één stap tegelijk uitvoeren)
+
+1. Maak voor de zekerheid een backup van de huidige werkende projectmap.
+2. Pak deze flat ZIP uit in een NIEUWE map (geen geneste projectmap).
+3. Kopieer alleen je bestaande lokale .env naar de NIEUWE hoofdmap.
+   .env hoort NIET bij Git/GitHub en zit NIET in deze ZIP.
+4. Open Supabase Dashboard > SQL Editor > New query.
+5. Kopieer de volledige inhoud van supabase/migrations/006_trading_essentials.sql
+   en voer de migratie één keer uit met Run. Controleer de succesmelding.
+   De migratie maakt een standaardaccount voor bestaande gebruikers en
+   koppelt bestaande trades daaraan. Screenshots en oude trades blijven bestaan.
+6. Open VS Code in de nieuwe map en voer uit:
+      npm install
+      npm run dev
+   Open de lokale Vite-URL (inclusief /TradeJournal/ indien getoond).
+7. Test achtereenvolgens:
+   - Bestaande trades/schermafbeeldingen en oude pagina's.
+   - Trading Accounts: toevoegen, aanpassen, standaard, archiveren.
+   - Accountselector: dashboard/kalender/statistieken wijzigen mee.
+   - Tags maken, op trade zetten, opnieuw laden, tags filteren.
+   - Filtercombinaties, reset en zoeken.
+   - CSV-template downloaden, via drag & drop importeren met kolomkoppeling.
+   - Zelfde CSV opnieuw importeren: overgeslagen als duplicaat.
+   - CSV exporteren en openen in spreadsheetsoftware.
+   - Excel .xlsx exporteren, tabbladen Trades/Samenvatting/Statistieken.
+8. Stop de dev-server met Ctrl+C en voer uit:
+      npm run build
+      npm audit
+9. PAS ALS alles werkt: kopieer de projectbestanden (zonder .env,
+   node_modules, dist of .git) naar je BESTAANDE Git-repository,
+   controleer git status, commit en push.
+
+BELANGRIJK
+- Er is één nieuwe SQL-migratie: 006_trading_essentials.sql.
+- Bewaar database-data en screenshots; verwijder de oude tabellen niet.
+- CSV: maximum 2 MB / 10.000 regels; gebruik ISO-datums of DD-MM-JJJJ.
+- Een CSV-import gebruikt alleen het geselecteerde doelaccount.
+- Voor imported CSV trades kan oorspronkelijke broker-P&L behouden blijven.
+- Valuta worden NIET automatisch omgerekend. Alle-accounts aggregatie wordt
+  uitgeschakeld als accounts verschillende valuta hebben.
+- De eenvoudige handmatige P&L-formule is geen futures contract-value engine.
+- CSV import is geen live broker- of MT5-koppeling.
+
+
+Deze ZIP is overzichtelijker geordend (geen functionele wijzigingen).
+Zie docs/ARCHITECTUUR.md voor de nieuwe paden.

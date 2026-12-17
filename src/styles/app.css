@@ -1,22 +1,24 @@
-/* CSS-laadvolgorde: behoud deze importvolgorde voor dezelfde cascade als v4.2.
-   Klassen blijven bewust globaal: geen naamswijzigingen of nieuwe styling. */
+/* Preserve this CSS import order to keep the v4.2 cascade unchanged.
+   Classes remain global; no class names or styles are altered. */
 @import "base.css";
+@import "../features/accounts/AccountsView.css";
+@import "../features/import-export/ImportExportView.css";
 @import "../features/auth/AuthPage.css";
 @import "layout.css";
 @import "../features/dashboard/Dashboard.css";
-@import "../components/trading/EquityChart.css";
+@import "../components/trading/equity/EquityChart.css";
 @import "../features/trades/TradesView.css";
 @import "../features/statistics/StatisticsView.css";
 @import "../features/calendar/CalendarView.css";
-@import "../components/trading/TradingCalendarBase.css";
-@import "../features/trades/TradeModal.css";
+@import "../components/trading/calendar/TradingCalendarBase.css";
+@import "../features/trades/editor/TradeModal.css";
 @import "../features/settings/SettingsView.css";
 @import "../features/weekly-review/WeeklyReviewView.css";
 @import "../features/trading-plan/TradingPlanView.css";
 @import "responsive.css";
-@import "../components/trading/TradingCalendarDetails.css";
-@import "../features/trades/TradeDetailModal.css";
-@import "../components/trading/TradingCalendar.css";
+@import "../components/trading/calendar/TradingCalendarDetails.css";
+@import "../features/trades/details/TradeDetailModal.css";
+@import "../components/trading/calendar/TradingCalendar.css";
 @import "../features/dashboard/DashboardRecent.css";
-@import "../features/trades/TradeDetailActions.css";
+@import "../features/trades/details/TradeDetailActions.css";
 @import "responsiveV42.css";

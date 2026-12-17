@@ -1,4 +1,4 @@
-// Datamodel voor een weekreview.
+// Data model for a weekly review.
 
 export type WeeklyReview = {
   id: string

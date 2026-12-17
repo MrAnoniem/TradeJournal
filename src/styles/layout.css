@@ -1,4 +1,4 @@
-/* Hoofdlayout: zijmenu naast de actieve pagina. */
+/* Main layout with the sidebar and active page. */
 .app-shell {
   min-height: 100vh;
   display: grid;

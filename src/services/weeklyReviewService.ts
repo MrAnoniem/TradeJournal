@@ -1,4 +1,4 @@
-// Service: verwerkt gebruikersinvoer; databaseverzoeken zitten in de DAL.
+// Service: processes user input; queries stay in the DAL.
 
 import { saveWeeklyReviewRecord } from '../dal/weeklyReviewRepository'
 export { fetchWeeklyReview } from '../dal/weeklyReviewRepository'

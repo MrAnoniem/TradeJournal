@@ -1,4 +1,4 @@
-// Beheert details openen en bewerken vanuit de kalender.
+// Handle opening and editing trades from the calendar.
 
 import { useState } from 'react'
 import type { Trade } from '../../models/trade'

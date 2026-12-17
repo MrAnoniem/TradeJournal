@@ -1,15 +1,15 @@
-// Laadt de screenshots die bij een trade horen.
+// Load screenshots linked to a trade.
 
 import { useEffect, useState } from 'react'
-import type { Trade } from '../../models/trade'
-import type { TradeScreenshot } from '../../models/screenshot'
-import { listTradeScreenshots } from '../../services/screenshotService'
+import type { Trade } from '../../../models/trade'
+import type { TradeScreenshot } from '../../../models/screenshot'
+import { listTradeScreenshots } from '../../../services/screenshotService'
 
 export function useTradeDetails(trade: Trade) {
   const [screenshots, setScreenshots] = useState<TradeScreenshot[]>([])
   const [loadingScreenshots, setLoadingScreenshots] = useState(true)
 
-  // Haalt screenshots op zodra een andere trade wordt geopend.
+  // Fetch screenshots when a different trade opens.
   useEffect(() => {
     let active = true
     setLoadingScreenshots(true)

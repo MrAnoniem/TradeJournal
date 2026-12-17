@@ -1,4 +1,4 @@
-// Beheert de geselecteerde trade in het dashboard.
+// Manage the selected trade on the dashboard.
 
 import { useState } from 'react'
 import type { Trade } from '../../models/trade'

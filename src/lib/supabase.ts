@@ -1,4 +1,4 @@
-// De gedeelde Supabase-client voor Auth, database en Storage.
+// Shared Supabase client for Auth, database, and Storage.
 
 import { createClient } from '@supabase/supabase-js'
 

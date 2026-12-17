@@ -1,3 +1,3 @@
-// Type voor de beschikbare kleurmodi.
+// Supported theme modes.
 
 export type Theme = 'dark' | 'light'

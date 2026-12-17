@@ -1,13 +1,13 @@
-// Toont alle gegevens van een trade en gekoppelde screenshots.
+// Display trade details and linked screenshots.
 
-import type { Trade } from '../../models/trade'
-import { formatDate, money } from '../../utils/formatters'
-import { Icon } from '../../components/icons/Icon'
+import type { Trade } from '../../../models/trade'
+import { formatDate, money } from '../../../utils/formatters'
+import { Icon } from '../../../components/icons/Icon'
 import { useTradeDetails } from './useTradeDetails'
 
 const number = (value: number | null) => value === null ? '—' : String(value)
 
-export function TradeDetailModal({ trade, onClose, onEdit }: { trade: Trade; onClose: () => void; onEdit?: (trade: Trade) => void }) {
+export function TradeDetailModal({ trade, currency = 'EUR', onClose, onEdit }: { trade: Trade; currency?: string; onClose: () => void; onEdit?: (trade: Trade) => void }) {
   const { screenshots, loadingScreenshots } = useTradeDetails(trade)
 
   const dateTime = new Intl.DateTimeFormat('nl-NL', { day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(trade.trade_date))
@@ -20,7 +20,7 @@ export function TradeDetailModal({ trade, onClose, onEdit }: { trade: Trade; onC
       </div>
 
       <div className="trade-detail-hero">
-        <div><span>Netto P&amp;L</span><strong className={Number(trade.pnl) >= 0 ? 'positive' : 'negative'}>{money(Number(trade.pnl))}</strong></div>
+        <div><span>Netto P&amp;L</span><strong className={Number(trade.pnl) >= 0 ? 'positive' : 'negative'}>{money(Number(trade.pnl), currency)}</strong></div>
         <div><span>R-multiple</span><strong>{trade.r_multiple === null ? '—' : `${Number(trade.r_multiple).toFixed(2)}R`}</strong></div>
         <div><span>Setup</span><strong>{trade.setup || '—'}</strong></div>
       </div>
@@ -33,7 +33,7 @@ export function TradeDetailModal({ trade, onClose, onEdit }: { trade: Trade; onC
         <Detail label="Stop loss" value={number(trade.stop_loss)} />
         <Detail label="Take profit" value={number(trade.take_profit)} />
         <Detail label="Positiegrootte" value={number(trade.position_size)} />
-        <Detail label="Commissie / fees" value={money(Number(trade.commission ?? 0))} />
+        <Detail label="Commissie / fees" value={money(Number(trade.commission ?? 0), currency)} />
       </div>
 
       <div className="trade-detail-section">

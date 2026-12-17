@@ -1,4 +1,4 @@
-// Overzicht van de tradingregels per categorie.
+// Display trading rules by category.
 
 import type { Session } from '@supabase/supabase-js'
 import type { TradingPlanCategory } from '../../models/tradingPlan'

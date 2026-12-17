@@ -1,18 +1,18 @@
-// Maandoverzicht met resultaten en klikbare handelsdagen.
+// Monthly overview with results and clickable trading days.
 
-import type { Trade } from '../../models/trade'
-import { money } from '../../utils/formatters'
-import { Icon } from '../icons/Icon'
+import type { Trade } from '../../../models/trade'
+import { money } from '../../../utils/formatters'
+import { Icon } from '../../icons/Icon'
 import { useTradingCalendar, type DisplayMode } from './useTradingCalendar'
 
-export function TradingCalendar({ trades, compact = false, onTradeClick }: { trades: Trade[]; compact?: boolean; onTradeClick?: (trade: Trade) => void }) {
-  const { setVisibleMonth, displayMode, setDisplayMode, selectedDay, setSelectedDay, year, month, today, allByDay, monthTrades, years, monthPnl, averageDaily, averageWin, averageLoss, cells, title, fullTitle, isCurrentMonth, selectYear, goToday, openDay, cellValue, cellTone, shiftMonth, dayKey } = useTradingCalendar(trades, compact, onTradeClick)
+export function TradingCalendar({ trades, currency = 'EUR', compact = false, onTradeClick }: { trades: Trade[]; currency?: string; compact?: boolean; onTradeClick?: (trade: Trade) => void }) {
+  const { setVisibleMonth, displayMode, setDisplayMode, selectedDay, setSelectedDay, year, month, today, allByDay, monthTrades, years, monthPnl, averageDaily, averageWin, averageLoss, cells, title, fullTitle, isCurrentMonth, selectYear, goToday, openDay, cellValue, cellTone, shiftMonth, dayKey } = useTradingCalendar(trades, compact, onTradeClick, currency)
   return <div className={`trading-calendar performance-calendar ${compact ? 'compact' : ''}`}>
     {!compact && <div className="performance-calendar-topbar">
       <label className="calendar-display-control">
         <span>Weergave</span>
         <select value={displayMode} onChange={event => setDisplayMode(event.target.value as DisplayMode)}>
-          <option value="pnl">Winst / Verlies (€)</option>
+          <option value="pnl">Winst / Verlies ({currency})</option>
           <option value="r">R-multiple</option>
           <option value="count">Aantal trades</option>
         </select>
@@ -29,7 +29,7 @@ export function TradingCalendar({ trades, compact = false, onTradeClick }: { tra
       <button className="calendar-nav-arrow" aria-label="Volgende maand" onClick={() => setVisibleMonth(date => shiftMonth(date, 1))}><Icon name="chevron-right" /></button>
     </div>
 
-    {compact && <div className="calendar-month-summary"><strong className={monthPnl >= 0 ? 'positive' : 'negative'}>{money(monthPnl)}</strong><span>{monthTrades.length} {monthTrades.length === 1 ? 'trade' : 'trades'} deze maand</span></div>}
+    {compact && <div className="calendar-month-summary"><strong className={monthPnl >= 0 ? 'positive' : 'negative'}>{money(monthPnl, currency)}</strong><span>{monthTrades.length} {monthTrades.length === 1 ? 'trade' : 'trades'} deze maand</span></div>}
 
     <div className="calendar-weekdays">{['Ma', 'Di', 'Wo', 'Do', 'Vr', 'Za', 'Zo'].map(day => <span key={day}>{day}</span>)}</div>
     <div className="calendar-grid">{cells.map(date => {
@@ -49,19 +49,19 @@ export function TradingCalendar({ trades, compact = false, onTradeClick }: { tra
     })}</div>
 
     {!compact && <div className="calendar-monthly-stats">
-      <CalendarMetric label="Gem. dagelijkse P&L" value={averageDaily === null ? '—' : money(averageDaily)} tone={averageDaily} />
-      <CalendarMetric label="Totale maand P&L" value={money(monthPnl)} tone={monthPnl} />
-      <CalendarMetric label="Gem. winnende trade" value={averageWin === null ? '—' : money(averageWin)} tone={averageWin} />
-      <CalendarMetric label="Gem. verliezende trade" value={averageLoss === null ? '—' : money(averageLoss)} tone={averageLoss} />
+      <CalendarMetric label="Gem. dagelijkse P&L" value={averageDaily === null ? '—' : money(averageDaily, currency)} tone={averageDaily} />
+      <CalendarMetric label="Totale maand P&L" value={money(monthPnl, currency)} tone={monthPnl} />
+      <CalendarMetric label="Gem. winnende trade" value={averageWin === null ? '—' : money(averageWin, currency)} tone={averageWin} />
+      <CalendarMetric label="Gem. verliezende trade" value={averageLoss === null ? '—' : money(averageLoss, currency)} tone={averageLoss} />
     </div>}
 
     {selectedDay && <div className="modal-backdrop" onMouseDown={event => event.target === event.currentTarget && setSelectedDay(null)}>
       <section className="modal calendar-day-modal" role="dialog" aria-modal="true" aria-label="Trades van geselecteerde dag">
-        <div className="modal-header"><div><p className="eyebrow">DAGOVERZICHT</p><h2>{new Intl.DateTimeFormat('nl-NL', { day: '2-digit', month: 'long', year: 'numeric' }).format(selectedDay.date)}</h2><p className="trade-detail-date">{selectedDay.value.count} {selectedDay.value.count === 1 ? 'trade' : 'trades'} · Netto resultaat: <strong className={selectedDay.value.pnl >= 0 ? 'positive' : 'negative'}>{money(selectedDay.value.pnl)}</strong></p></div><button className="close-button" onClick={() => setSelectedDay(null)} aria-label="Sluiten">×</button></div>
+        <div className="modal-header"><div><p className="eyebrow">DAGOVERZICHT</p><h2>{new Intl.DateTimeFormat('nl-NL', { day: '2-digit', month: 'long', year: 'numeric' }).format(selectedDay.date)}</h2><p className="trade-detail-date">{selectedDay.value.count} {selectedDay.value.count === 1 ? 'trade' : 'trades'} · Netto resultaat: <strong className={selectedDay.value.pnl >= 0 ? 'positive' : 'negative'}>{money(selectedDay.value.pnl, currency)}</strong></p></div><button className="close-button" onClick={() => setSelectedDay(null)} aria-label="Sluiten">×</button></div>
         <div className="calendar-day-trades">{selectedDay.value.trades.map(trade => <button type="button" key={trade.id} onClick={() => {
           setSelectedDay(null);
           onTradeClick?.(trade)
-        }}><div><strong>{trade.instrument}</strong><span>{trade.direction} · {new Intl.DateTimeFormat('nl-NL', { hour: '2-digit', minute: '2-digit' }).format(new Date(trade.trade_date))}</span></div><b className={Number(trade.pnl) >= 0 ? 'positive' : 'negative'}>{money(Number(trade.pnl))}</b><Icon name="chevron-right" size={16} /></button>)}</div>
+        }}><div><strong>{trade.instrument}</strong><span>{trade.direction} · {new Intl.DateTimeFormat('nl-NL', { hour: '2-digit', minute: '2-digit' }).format(new Date(trade.trade_date))}</span></div><b className={Number(trade.pnl) >= 0 ? 'positive' : 'negative'}>{money(Number(trade.pnl), currency)}</b><Icon name="chevron-right" size={16} /></button>)}</div>
       </section>
     </div>}
   </div>
