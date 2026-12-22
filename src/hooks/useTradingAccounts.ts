@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import type { AccountInput, TradingAccount } from '../models/account'
-import { insertAccount, listAccounts, markDefaultAccount, patchAccount } from '../dal/accountRepository'
+import { deleteEmptyAccount, insertAccount, listAccounts, markDefaultAccount, patchAccount, transferAndDeleteAccount } from '../dal/accountRepository'
 export function useTradingAccounts(session: Session | null) {
   const [accounts, setAccounts] = useState<TradingAccount[]>([])
   const [accountId, setAccountId] = useState('all')
@@ -40,5 +40,22 @@ export function useTradingAccounts(session: Session | null) {
     if (!session) return;
     try { await markDefaultAccount(session.user.id, id) } finally { await reloadAccounts() }
   }
-  return { accounts, accountId, setAccountId, accountError, reloadAccounts, createAccount, updateAccount, setDefault }
+  const removeAccount = async (id: string, targetId?: string) => {
+    if (!session) throw new Error('Log opnieuw in om accounts te beheren.')
+    const source = accounts.find(account => account.id === id)
+    if (!source) throw new Error('Account niet gevonden.')
+    const alternatives = accounts.filter(account => account.id !== id && !account.is_archived)
+    if (!alternatives.length) throw new Error('Je moet minimaal één actief tradingaccount behouden.')
+    if (targetId) {
+      const target = alternatives.find(account => account.id === targetId)
+      if (!target || target.currency !== source.currency) throw new Error('Kies een actief account met dezelfde valuta.')
+      await transferAndDeleteAccount(id, targetId)
+    } else {
+      // An empty default account needs a new default before deletion.
+      if (source.is_default) await markDefaultAccount(session.user.id, alternatives[0].id)
+      await deleteEmptyAccount(session.user.id, id)
+    }
+    await reloadAccounts()
+  }
+  return { accounts, accountId, setAccountId, accountError, reloadAccounts, createAccount, updateAccount, setDefault, removeAccount }
 }

@@ -1,7 +1,7 @@
 // Shared icon collection for the interface.
 
 import type { ReactNode } from 'react'
-export type IconName = 'dashboard' | 'trades' | 'statistics' | 'calendar' | 'plan' | 'weekly' | 'settings' | 'plus' | 'chevron-left' | 'chevron-right' | 'sun' | 'moon' | 'upload' | 'image' | 'trash' | 'edit' | 'logout' | 'check' | 'save' | 'today'
+export type IconName = 'dashboard' | 'trades' | 'statistics' | 'calendar' | 'plan' | 'weekly' | 'settings' | 'plus' | 'chevron-left' | 'chevron-right' | 'chevron-up' | 'chevron-down' | 'sun' | 'moon' | 'upload' | 'image' | 'trash' | 'edit' | 'logout' | 'check' | 'save' | 'today' | 'wallet' | 'layers' | 'target' | 'sparkles' | 'arrow-up-right' | 'menu' | 'close'
 
 const paths: Record<IconName, ReactNode> = {
   dashboard: <><rect x="3" y="3" width="7" height="7" rx="2" /><rect x="14" y="3" width="7" height="7" rx="2" /><rect x="3" y="14" width="7" height="7" rx="2" /><rect x="14" y="14" width="7" height="7" rx="2" /></>,
@@ -14,6 +14,8 @@ const paths: Record<IconName, ReactNode> = {
   plus: <path d="M12 5v14M5 12h14" />,
   'chevron-left': <path d="m15 18-6-6 6-6" />,
   'chevron-right': <path d="m9 18 6-6-6-6" />,
+  'chevron-up': <path d="m6 15 6-6 6 6" />,
+  'chevron-down': <path d="m6 9 6 6 6-6" />,
   sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41" /></>,
   moon: <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" />,
   upload: <><path d="M12 16V4m0 0-4 4m4-4 4 4" /><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" /></>,
@@ -23,6 +25,13 @@ const paths: Record<IconName, ReactNode> = {
   logout: <><path d="M10 17l5-5-5-5M15 12H3" /><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /></>,
   check: <path d="m5 12 4 4L19 6" />,
   save: <><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z" /><path d="M17 21v-8H7v8M7 3v5h8" /></>,
+  wallet: <><rect x="3" y="6" width="18" height="15" rx="3"/><path d="M3 9V5a2 2 0 0 1 2-2h13"/><path d="M16 14h5"/><circle cx="16" cy="14" r=".5"/></>,
+  layers: <><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></>,
+  target: <><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></>,
+  sparkles: <><path d="m12 3 2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6Z"/><path d="m20 18 .75 1.25L22 20l-1.25.75L20 22l-.75-1.25L18 20l1.25-.75L20 18Z"/></>,
+  'arrow-up-right': <><path d="M7 17 17 7M7 7h10v10"/></>,
+  menu: <path d="M4 7h16M4 12h16M4 17h16" /> ,
+  close: <path d="M6 6l12 12M18 6 6 18" /> ,
   today: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 11h18" /><path d="M8 15h.01M12 15h.01M16 15h.01" /></>,
 }
 

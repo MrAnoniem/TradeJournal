@@ -1,0 +1,36 @@
+TradeJournal v4.4.3 - Dashboard kalender gelijk aan Kalender-pagina
+===============================================================
+
+Wat is aangepast
+----------------
+1. Dashboardkalender is dezelfde volledige TradingCalendar als op de Kalender-pagina.
+2. Identiek overzicht met dagnummer, resultaat en aantal trades.
+3. Vier statistiekkaarten blijven alleen zichtbaar op de Kalender-pagina.
+4. Dashboardkalender neemt volledige breedte in; andere widgets passen zich aan.
+5. De indigo/paarse styling, mobiele navigatie en bestaande functies blijven behouden.
+
+Lokaal testen (niet meteen pushen)
+----------------------------------
+1. Pak de ZIP uit in een NIEUWE map: TradeJournal-v4.4.3.
+2. Kopieer je bestaande lokale .env naar deze map; deel of commit .env niet.
+3. Open een CMD-terminal in de map.
+4. Voer uit: npm ci
+5. Voer uit: npm run build
+6. Voer uit: npm run dev
+7. Open de URL die Vite toont (meestal http://localhost:5173/TradeJournal/).
+8. Vergelijk Dashboard > Trading kalender met Kalender.
+   Controleer winst/verliesdagen, dag-P&L, aantal trades, maandnavigatie,
+   trade details, mobiel formaat, en dashboardwidgets aan/uit in Instellingen.
+
+Database
+--------
+Geen nieuwe SQL-migratie voor v4.4.3.
+Migratie 007 (account veilig verwijderen) en 008 (profielfoto) zijn alleen
+nodig als je die functies nog niet eerder hebt geactiveerd.
+Gebruik nooit opnieuw migratie 006.
+
+Publiceren
+----------
+Doe dit pas na lokale controle. Bewaar de .git-map van je bestaande repo,
+vervang daarin de bronbestanden maar niet .env, node_modules, dist of .git.
+Voer lokaal npm run build en git status uit voordat je commit/pusht.

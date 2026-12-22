@@ -10,6 +10,7 @@ import { useTrades } from './useTrades'
 import { useTradingAccounts } from './useTradingAccounts'
 import { useTradeTags } from './useTradeTags'
 import { useTradeFilters } from './useTradeFilters'
+import { useDashboardPreferences } from './useDashboardPreferences'
 
 export function useAppController() {
   const [session, setSession] = useState<Session | null>(null), [checking, setChecking] = useState(true), [view, setView] = useState<View>('dashboard'), [modal, setModal] = useState(false), [editing, setEditing] = useState<Trade | null>(null)
@@ -17,6 +18,7 @@ export function useAppController() {
   const { trades, loading, error, reload, deleteTrade } = useTrades(session);
   const accountState = useTradingAccounts(session)
   const tagState = useTradeTags(session)
+  const dashboardSettings = useDashboardPreferences(session?.user.id ?? null)
   const scopedTrades = useMemo(() => accountState.accountId === 'all' ? trades : trades.filter(t => t.account_id === accountState.accountId), [trades, accountState.accountId])
   const stats = useMemo(() => calculateStats(scopedTrades), [scopedTrades])
   const filtersState = useTradeFilters(scopedTrades, tagState.links)
@@ -49,7 +51,7 @@ export function useAppController() {
   return {
     session, checking, view, setView, modal, setModal, editing, theme, setTheme,
     trades: scopedTrades, allTrades: trades, loading, error, reload: reloadAll, deleteTrade, stats, openAdd, openEdit,
-    accountState, tagState, filtersState
+    accountState, tagState, filtersState, dashboardSettings
   }
 
 }

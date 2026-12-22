@@ -1,0 +1,71 @@
+TradeJournal v4.4.2 — kalender, mobiel menu, profielfoto en logo
+===============================================================
+
+Dit is een complete FLAT project-ZIP op basis van v4.4.1. Je bestaande
+trades, screenshots, trading accounts, tags en exports blijven behouden.
+De eigen donkerblauwe/indigo kleurstijl is gehandhaafd.
+
+A. EERST LOKAAL TESTEN
+---------------------
+1. Pak de ZIP uit in een NIEUWE map: TradeJournal-v4.4.2.
+2. Kopieer ALLEEN jouw eigen bestaande .env naar deze nieuwe map.
+   Deel .env nooit of commit het niet naar GitHub.
+3. Open CMD of VS Code in de nieuwe map en voer uit:
+      npm ci
+      npm run build
+      npm run dev
+4. Open het lokale Vite-adres, normaal http://localhost:5173/TradeJournal/.
+5. Test het dashboard met 1, 2 en 3 KPI-kaarten aan/uit in Instellingen.
+   Controleer de kalendertegels (alle dagen duidelijk afgebakend).
+6. Test een browserbreedte van 375 px (telefoon), 768 px (tablet),
+   en het normale desktopformaat via Chrome DevTools (F12, device toolbar).
+7. Test menu openen, menu sluiten (achtergrondklik, kruisje, Escape),
+   navigeren en Instellingen boven Mijn workspace.
+8. Controleer het nieuwe logo in de sidebar en als favicon.
+
+B. PROFIElFOTO — SUPABASE MIGRATIE 008
+-------------------------------------
+- Profielafbeeldingen zijn optioneel en worden PRIVATE opgeslagen.
+- Voor uploaden moet je EENMALIG in Supabase SQL Editor uitvoeren:
+      supabase/migrations/008_profile_avatars.sql
+- Doe dit na migratie 005. De migratie maakt een private Storage-bucket
+  'profile-avatars' en drie RLS-policies voor je eigen map.
+- De SQL wijzigt of verwijdert GEEN trades, screenshots of accounts.
+- Eerdere migraties (006/007) hoef je NIET opnieuw uit te voeren.
+- Bij Instellingen > Profiel kun je een foto uploaden, vervangen of
+  verwijderen. JPG/PNG/WEBP van maximaal 5 MB; uploaden zet de afbeelding
+  om naar een vierkante WEBP van 448 x 448 pixels.
+- De avatar verschijnt bij Mijn workspace en is op andere apparaten
+  zichtbaar na inloggen, via een tijdelijk getekende Storage-link.
+- Voer geen testwijzigingen aan je echte trades uit: ook lokaal gebruikt
+  de site jouw bestaande Supabase-database.
+
+C. OVERIGE MIGRATIE 007 (ALS NOG NIET GEDAAN)
+--------------------------------------------
+- Als je v4.4.1 nog nooit hebt gemigreerd, vereist het VERPLAATSEN EN
+  VERWIJDEREN van accounts met trades ook 007_account_safe_removal.sql.
+- Migratie 007 staat in de ZIP, maar is niet vereist om v4.4.2 puur
+  visueel te testen of een profielfoto te uploaden.
+- Maak eerst een CSV-back-up en test accountverwijdering op demoaccounts.
+
+D. PUBLICEREN NA TESTEN
+----------------------
+1. Controleer je bestaande Git-map met git status.
+2. Kopieer de nieuwe bronbestanden daarheen, NIET .env, .git, dist of
+   node_modules. Werk de oude bestanden waar nodig bij.
+3. npm ci
+4. npm run build
+5. git status
+6. git add -A
+7. git diff --cached --check
+8. git commit -m "Release v4.4.2 - Responsive calendar and profile branding"
+9. git push origin main
+10. Controleer GitHub Actions en de live site.
+
+E. OVERIGE OPMERKINGEN
+----------------------
+- Geen nieuwe npm-packages nodig.
+- Geen fictieve handelsresultaten toegevoegd.
+- Illustraties verschijnen alleen waar nuttig (zoals lege grafieken).
+- De dashboardwidgetvoorkeuren blijven lokaal per browser opgeslagen.
+- Het logo is ook los bijgeleverd onder brand/tradejournal-logo.png.

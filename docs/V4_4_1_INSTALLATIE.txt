@@ -1,0 +1,60 @@
+TradeJournal v4.4.1 — dashboard, accountbeheer & UI
+====================================================
+
+Dit is een complete, flat project-ZIP op basis van v4.4. De bestaande v4.3
+trades, accounts, tags, import/export en screenshots blijven behouden.
+
+A. EERST LOKAAL TESTEN
+---------------------
+1. Pak de ZIP uit in een NIEUWE map: TradeJournal-v4.4.1.
+2. Kopieer jouw bestaande, werkende .env vanuit TradeJournal-v3 of -v4.4.
+   Deel .env nooit en commit hem nooit naar GitHub.
+3. Open CMD/VS Code in de nieuwe map en voer uit:
+      npm ci
+      npm run build
+      npm run dev
+4. Open het Vite-adres, normaal http://localhost:5173/.
+5. Test de account-dropdown (dark/light), Instellingen onder Mijn workspace,
+   het aan/uitzetten en verplaatsen van dashboardkaarten en de equity curve.
+6. De dashboardvoorkeuren zijn per ingelogde gebruiker en browser opgeslagen
+   via localStorage. Ze synchroniseren NIET tussen verschillende apparaten.
+
+B. VEILIG ACCOUNTVERWIJDEREN
+---------------------------
+- Test alleen op een extra/demoaccount. Lokaal gebruikt je site namelijk de
+  echte Supabase-database uit .env.
+- Een laatste actief account kun je NIET verwijderen.
+- Een account zonder trades kan worden verwijderd (de naam moet bevestigd).
+- Een account met trades vraagt om een actief doelaccount met dezelfde valuta.
+  De databasefunctie verplaatst alle trades en verwijdert het account in één
+  transactie: bij fouten wordt alles teruggedraaid. Geen valutaconversie.
+- Om deze overdracht te gebruiken, maak eerst een CSV-back-up en voer EENMALIG
+  in Supabase SQL Editor uit:
+      supabase/migrations/007_account_safe_removal.sql
+- Migratie 006 hoef je NIET opnieuw uit te voeren. Migratie 007 verwijdert
+  op zichzelf GEEN accounts of trades; ze voegt alleen de functie toe.
+- Als de nieuwe databasefunctie ontbreekt, toont de UI een melding.
+
+C. VEILIG PUBLICEREN NA TESTEN
+-----------------------------
+1. Controleer in je bestaande Git-map: git status
+2. Kopieer alle projectbestanden vanuit v4.4.1 over de Git-map.
+   Kopieer NIET: .env, .git, node_modules en dist.
+3. npm ci
+4. npm run build
+5. git status
+6. git add -A
+7. git diff --cached --check
+8. git commit -m "Release v4.4.1 - Dashboard preferences and safe account deletion"
+9. git push origin main
+10. Controleer GitHub Actions en test de live website.
+
+D. TECHNISCHE OPMERKINGEN
+------------------------
+- Geen extra npm-packages nodig.
+- De equity curve gebruikt werkelijk geregistreerde trades; geen demo-data.
+- De illustratie wordt alleen getoond bij een lege grafiek.
+- De SQL-functie controleert auth.uid(), vereist gelijke valuta en gebruikt
+  bestaande row-level security (RLS). Import-fingerprintconflicten maken de
+  transactie ongeldig, zodat geen halve verplaatsing optreedt.
+- Startsaldo + geregistreerde P&L is geen live brokerbalance.

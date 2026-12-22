@@ -1,4 +1,4 @@
-# TradeJournal v4.3
+# TradeJournal v4.4.3
 
 React + TypeScript + Vite + Supabase trade journal.
 
@@ -56,3 +56,51 @@ staan in eigen submappen.
 TypeScript en de linter ze daar standaard herkennen. De handleidingen staan
 onder `docs/`. Codecommentaar is in het Engels; de gebruikersinterface blijft
 Nederlandstalig.
+
+
+## v4.4 — Premium dashboard & UI
+
+- Dashboard vernieuwd volgens het bestaande **donkerblauwe / indigo** ontwerp, zonder de kleurthema's te vervangen.
+- Vijf KPI-tegels met daadwerkelijke journalresultaten; een echte, gesorteerde lijst van recente trades.
+- Equity curve met keuzes **1M / 3M / 6M / Alles**. Bij een kortere periode worden eerdere P&L-resultaten meegenomen als beginsaldo voor de grafiek.
+- Compacte, aanklikbare tradingkalender en accountoverzicht (startsaldo + geregistreerde P&L, **geen realtime brokersaldo**).
+- Focuskaart met werkelijk ingestelde Trading Plan-regels en het resultaat van de huidige week.
+- Responsive sidebar, consistentere panelen, typografie, navigatie, knoppen en formulieren.
+- Licht thema blijft beschikbaar. Geen extra Supabase-migratie nodig; v4.3-migratie 006 blijft ongewijzigd.
+
+**Installatie:** lees [`docs/V4_4_INSTALLATIE.txt`](docs/V4_4_INSTALLATIE.txt).
+De laatste versie vereist nog steeds je eigen lokale `.env`, die **niet** in de ZIP hoort.
+
+
+## v4.4.1 — Persoonlijk dashboard en accountbeheer
+
+- Dashboardwidgets afzonderlijk tonen/verbergen en binnen hun sectie rangschikken in **Instellingen → Dashboard samenstellen**. De keuze wordt per gebruiker in de browser onthouden (geen extra databaseopslag).
+- Veilige verwijdering van accounts. Bij accounts met trades is overdracht naar een actief account met dezelfde valuta mogelijk via een **atomische** Supabase-databasefunctie. Trades, notities en screenshots blijven behouden.
+- Eigen dropdown voor de globale accountkeuze, passend bij dark/light; Instellingen staat onderaan bij Mijn workspace.
+- Equity curve met gladde lijn, paarse gradient, vergelijking met startwaarde, hoverdetails en eigen no-data-illustratie.
+
+**Let op:** voor het verwijderen van een gevuld account moet de aanvullende database-migratie `supabase/migrations/007_account_safe_removal.sql` eenmalig worden uitgevoerd. Zonder 007 kun je de rest van v4.4.1 en het verwijderen van lege niet-standaardaccounts wel testen. Maak eerst een CSV-back-up en test bij voorkeur op demoaccounts.
+
+**Installatie:** [`docs/V4_4_1_INSTALLATIE.txt`](docs/V4_4_1_INSTALLATIE.txt).
+
+## v4.4.2 — Responsive calendar, profile picture and new identity
+
+- Calendar day tiles have consistent borders, spacing, and near-square proportions even when dashboard widgets are hidden; phones show accessible colored day indicators.
+- A real hamburger menu replaces the horizontal mobile navigation. It works on phones/tablets with Escape, close, and backdrop actions.
+- Settings now sits **above** the workspace profile in the sidebar.
+- Upload/change/remove a personal avatar via **Settings → Profiel**. The private Supabase Storage bucket and owner-only RLS require **migration 008** (one-time, no trades touched).
+- Original indigo/purple TradeJournal logo replaces the old `TJ` placeholder and also becomes the favicon. The full PNG is in `brand/tradejournal-logo.png`.
+- See [`docs/V4_4_2_INSTALLATIE.txt`](docs/V4_4_2_INSTALLATIE.txt). Never commit `.env` or private credentials.
+
+## v4.4.3 — Dashboard calendar matches the Calendar page
+
+- The dashboard now uses the full TradingCalendar, not the former mini-calendar.
+- Seven uniform columns, visible day P&L and trade counts, year/month controls,
+  and the same interactive trade detail behavior as the Calendar page.
+- The four monthly statistics cards remain on the Calendar page only.
+- The dashboard calendar spans the available overview width regardless of other
+  widget visibility; with only one additional widget, that widget also spans
+  the full row. Indigo/dark/light themes remain unchanged.
+- No new Supabase migration for this release. Previous migrations 007 and 008
+  are still needed for the corresponding features if not already applied.
+- See `docs/V4_4_3_INSTALLATIE.txt` for local verification.

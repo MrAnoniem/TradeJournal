@@ -1,0 +1,70 @@
+/* v4.4.3: The dashboard reuses the full trading calendar presentation. */
+
+/* The calendar always spans the full dashboard overview width. */
+.tj-bottom-grid.tj-bottom-has-calendar {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.tj-bottom-grid.tj-bottom-has-calendar .tj-widget-slot-calendar {
+  grid-column: 1 / -1;
+}
+/* When only one other widget remains, do not leave a half-width empty column. */
+.tj-bottom-grid.tj-bottom-calendar-plus-one .tj-widget-slot:not(.tj-widget-slot-calendar) {
+  grid-column: 1 / -1;
+}
+
+/* Match the standalone Calendar page, including its values and day proportions. */
+.tj-calendar-widget .performance-calendar:not(.compact) {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+.tj-calendar-widget .performance-calendar:not(.compact) .calendar-grid,
+.tj-calendar-widget .performance-calendar:not(.compact) .calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  width: 100%;
+}
+.tj-calendar-widget .performance-calendar:not(.compact) .calendar-cell {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+}
+.tj-calendar-widget .performance-calendar:not(.compact) .calendar-cell-content strong {
+  font-size: clamp(10px, 1.05vw, 15px);
+  line-height: 1.35;
+}
+.tj-calendar-widget .performance-calendar:not(.compact) .calendar-cell-content small {
+  font-size: 10px;
+}
+
+/* Keep the seven day columns readable on narrow tablets and phones. */
+@media (max-width: 750px) {
+  .tj-bottom-grid.tj-bottom-has-calendar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tj-calendar-widget .performance-calendar-topbar {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .tj-calendar-widget .calendar-display-control,
+  .tj-calendar-widget .calendar-display-control select {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .tj-calendar-widget .performance-calendar:not(.compact) .calendar-cell-content strong {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 430px) {
+  .tj-calendar-widget .calendar-month-navigation {
+    gap: 2px;
+  }
+  .tj-calendar-widget .calendar-month-title {
+    min-width: 0;
+  }
+  .tj-calendar-widget .calendar-month-title h2 {
+    font-size: 19px;
+  }
+}

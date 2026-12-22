@@ -44,3 +44,8 @@ BELANGRIJK
 
 Deze ZIP is overzichtelijker geordend (geen functionele wijzigingen).
 Zie docs/ARCHITECTUUR.md voor de nieuwe paden.
+
+COMPATIBILITEIT MET DE LIVE WEBSITE
+- De v4.3 migratie bevat een trigger die bij v4.2-trades zonder account_id automatisch het standaardaccount invult.
+- Daardoor kunnen gebruikers tijdens de overgang via de oude website nieuwe trades blijven toevoegen.
+- Maak voor migratie een database-back-up/export en publiceer v4.3 pas na lokale tests.

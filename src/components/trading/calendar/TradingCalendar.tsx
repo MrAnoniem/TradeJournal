@@ -5,7 +5,7 @@ import { money } from '../../../utils/formatters'
 import { Icon } from '../../icons/Icon'
 import { useTradingCalendar, type DisplayMode } from './useTradingCalendar'
 
-export function TradingCalendar({ trades, currency = 'EUR', compact = false, onTradeClick }: { trades: Trade[]; currency?: string; compact?: boolean; onTradeClick?: (trade: Trade) => void }) {
+export function TradingCalendar({ trades, currency = 'EUR', compact = false, hideMonthlyStats = false, onTradeClick }: { trades: Trade[]; currency?: string; compact?: boolean; hideMonthlyStats?: boolean; onTradeClick?: (trade: Trade) => void }) {
   const { setVisibleMonth, displayMode, setDisplayMode, selectedDay, setSelectedDay, year, month, today, allByDay, monthTrades, years, monthPnl, averageDaily, averageWin, averageLoss, cells, title, fullTitle, isCurrentMonth, selectYear, goToday, openDay, cellValue, cellTone, shiftMonth, dayKey } = useTradingCalendar(trades, compact, onTradeClick, currency)
   return <div className={`trading-calendar performance-calendar ${compact ? 'compact' : ''}`}>
     {!compact && <div className="performance-calendar-topbar">
@@ -48,7 +48,7 @@ export function TradingCalendar({ trades, currency = 'EUR', compact = false, onT
       return value && onTradeClick ? <button type="button" className={`${className} clickable`} key={key} onClick={() => openDay(date, value)} title={value.count === 1 ? 'Trade details openen' : `${value.count} trades bekijken`}>{content}</button> : <div className={className} key={key}>{content}</div>
     })}</div>
 
-    {!compact && <div className="calendar-monthly-stats">
+    {!compact && !hideMonthlyStats && <div className="calendar-monthly-stats">
       <CalendarMetric label="Gem. dagelijkse P&L" value={averageDaily === null ? '—' : money(averageDaily, currency)} tone={averageDaily} />
       <CalendarMetric label="Totale maand P&L" value={money(monthPnl, currency)} tone={monthPnl} />
       <CalendarMetric label="Gem. winnende trade" value={averageWin === null ? '—' : money(averageWin, currency)} tone={averageWin} />

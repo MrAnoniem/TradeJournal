@@ -1,0 +1,48 @@
+TradeJournal v4.4 – Premium Dashboard
+======================================
+
+Belangrijk: dit is een complete, flat project-ZIP op basis van v4.3 met de
+veilige database-migratie 006. De bestaande React/Supabase-functionaliteit
+blijft behouden. v4.4 voegt GEEN nieuwe Supabase-migratie toe.
+
+A. EERST LOKAAL TESTEN (aanbevolen)
+----------------------------------
+1. Pak de ZIP uit in een NIEUWE map, bijvoorbeeld TradeJournal-v4.4.
+2. Kopieer uitsluitend jouw bestaande .env uit de werkende v4.3-projectmap
+   naar de nieuwe map. Deel .env of geheime sleutels nooit.
+3. Open CMD/VS Code in de nieuwe map en voer uit:
+      npm ci
+      npm run build
+      npm run dev
+4. Open het lokale Vite-adres. Controleer login, persoonlijke trades,
+   dashboard en periodefilters, Trading Plan, recente trade-details,
+   accountselectie, kalender, trades toevoegen/bewerken en dark/light.
+5. De getoonde cijfers zijn van je eigen data; niets is ingevuld als demo.
+
+B. VEILIG PUBLICEREN NA TESTEN
+-----------------------------
+1. Controleer eerst of je bestaande Git-map schoon is met: git status
+2. Kopieer de bestanden uit de v4.4-map over je bestaande Git-project.
+   Kopieer NIET: .env, .git, node_modules of dist.
+3. In v4.4 zijn geen bestanden verplaatst t.o.v. de v4.3-ZIP.
+4. Voer in de Git-map uit:
+      npm ci
+      npm run build
+      git status
+5. Controleer de wijzigingen. Pas daarna:
+      git add -A
+      git diff --cached --check
+      git commit -m "Release v4.4 - Premium Dashboard UI"
+      git push origin main
+6. Controleer de GitHub Actions-run en test de live website.
+
+C. OPMERKINGEN
+-------------
+- Geen SQL uitvoeren: de veilige migratie 006 is eerder al toegepast.
+- De echte Supabase-RLS, Storage en bestaande CSV/Excel-functies veranderen niet.
+- Er zijn geen externe betaalde diensten, icoonpakketten of nieuwe npm-packages.
+- Aantal trades, P&L, winrate, Trading Plan en accountoverzichten zijn live data.
+- Saldo is een schatting: startsaldo + geregistreerde trade P&L; geen
+  realtime broker- of propfirm-koppeling.
+- Grafiekperiode heeft betrekking op de curve; de KPI's tonen de volledige
+  accountselectie, niet alleen de periode van de grafiek.

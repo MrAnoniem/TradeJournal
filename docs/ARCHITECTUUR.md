@@ -1,4 +1,4 @@
-# TradeJournal — Architectuur en mappenstructuur (v4.3)
+# TradeJournal — Architectuur en mappenstructuur (v4.4)
 
 De huidige website is **React + TypeScript + Vite**. In React is er geen afzonderlijk HTML-bestand per pagina: het HTML-achtige deel staat in **TSX**. JavaScript-gedrag staat in **TypeScript** (`.ts`) en de styling in **CSS** (`.css`). Alleen `index.html` is het algemene startdocument.
 
@@ -136,3 +136,23 @@ De overige documentatie staat in `docs/`.
 
 Alle codecommentaren zijn in het Engels; de bestaande gebruikersinterface en
 applicatielogica blijven ongewijzigd.
+
+
+## v4.4 — UI-refactor
+
+Het vernieuwde Dashboard staat in `src/features/dashboard/Dashboard.tsx` en
+`Dashboard.css`. Deze view gebruikt uitsluitend bestaande trade-/accountgegevens,
+`calculateStats`, `useTradingPlan` en de herbruikbare `TradingCalendar` en
+`EquityChart`. Er zijn **geen nieuwe Supabase-tabellen** of gebruikersgegevens in
+mockups toegevoegd.
+
+`src/styles/v44.css` voegt de gedeelde visuele verfijningen toe, na de bestaande
+CSS-imports in `src/styles/app.css`. `src/styles/base.css` blijft de bron van de
+bestaande kleurvariabelen voor donker en licht. Sidebar en hoofdnavigatie zitten
+in `src/components/layout/Sidebar.tsx`; de paginakop en accountselectie in
+`src/App.tsx`.
+
+Het getoonde accountsaldo is uitsluitend `startsaldo + som(trade.pnl)`;
+het is geen live brokerintegratie. De graaf telt geregistreerde P&L bij het
+startsaldo op en houdt historische resultaten vast bij een periodefilter.
+Bij **Alle accounts** worden alleen accounts met gelijke valuta gecombineerd.
