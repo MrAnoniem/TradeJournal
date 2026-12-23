@@ -35,7 +35,7 @@ export function Sidebar({ session, view, setView, onLogout, avatarUrl, onClose }
       <div className="logo-row">
         <img className="tj-brand-logo" src={brandLogo} alt="TradeJournal-logo" />
         <div className="tj-brand-name"><strong>Trade<span>Journal</span></strong><small>TRADING WORKSPACE</small></div>
-        <span className="tj-version">v4.4.3</span>
+        <span className="tj-version">v4.4.6</span>
         <button type="button" className="tj-menu-close" onClick={onClose} aria-label="Menu sluiten"><Icon name="close" size={19} /></button>
       </div>
       <div className="tj-nav-label">MENU</div>

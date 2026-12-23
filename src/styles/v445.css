@@ -1,0 +1,116 @@
+/* v4.4.5: compact month result and in-app tag removal confirmation. */
+
+/* Keep the month P&L centered below the title and the trade count left-aligned. */
+.performance-calendar .tj-calendar-month-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 12px;
+  margin: -4px 0 12px;
+  font-variant-numeric: tabular-nums;
+}
+.performance-calendar .tj-calendar-month-meta strong {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -.015em;
+}
+.performance-calendar .tj-calendar-month-meta strong.positive { color: var(--success); }
+.performance-calendar .tj-calendar-month-meta strong.negative { color: var(--danger); }
+.performance-calendar .tj-calendar-month-meta small {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+@media (max-width: 440px) {
+  .performance-calendar .tj-calendar-month-meta {
+    grid-template-columns: 1fr;
+    row-gap: 5px;
+  }
+  .performance-calendar .tj-calendar-month-meta strong {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .performance-calendar .tj-calendar-month-meta small {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+
+/* Render the destructive confirmation above the trade editor, never in the browser UI. */
+.tj-tag-confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(3, 6, 18, .8);
+  backdrop-filter: blur(7px);
+}
+.tj-tag-confirm-dialog {
+  width: min(440px, 100%);
+  max-height: calc(100dvh - 36px);
+  overflow: auto;
+  padding: 25px;
+  border: 1px solid var(--border-strong);
+  border-radius: 17px;
+  background: var(--surface);
+  box-shadow: 0 30px 90px rgba(0,0,0,.43);
+  color: var(--text);
+}
+.tj-tag-confirm-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 16px;
+  border: 1px solid color-mix(in srgb, var(--danger) 37%, var(--border));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--danger) 12%, var(--surface-2));
+  color: var(--danger);
+}
+.tj-tag-confirm-text .eyebrow { margin-bottom: 5px; }
+.tj-tag-confirm-text h2 { margin: 0 0 12px; font-size: 21px; letter-spacing: -.02em; }
+.tj-tag-confirm-text p:last-child { color: var(--text-soft); font-size: 13px; line-height: 1.65; }
+.tj-tag-confirm-text p strong { color: var(--text); overflow-wrap: anywhere; }
+.tj-tag-confirm-error { margin-top: 14px; color: var(--danger); font-size: 12px; }
+.tj-tag-confirm-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; }
+.tj-tag-confirm-actions > button { min-height: 41px; }
+.tj-tag-confirm-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border: 1px solid color-mix(in srgb, var(--danger) 50%, var(--border));
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--danger) 17%, var(--surface));
+  color: var(--danger);
+  font-size: 12px;
+  font-weight: 800;
+}
+.tj-tag-confirm-delete:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger) 26%, var(--surface));
+}
+.tj-tag-confirm-delete:disabled { opacity: .6; cursor: wait; }
+.tj-tag-confirm-actions button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+@media (max-width: 500px) {
+  .tj-tag-confirm-dialog { padding: 20px; }
+  .tj-tag-confirm-actions { flex-direction: column-reverse; }
+  .tj-tag-confirm-actions > button { width: 100%; }
+}
+
+/* Put the overview label above the display controls. */
+.performance-calendar .tj-calendar-eyebrow {
+  display: block;
+  width: 100%;
+  margin: 0 0 8px;
+  text-align: left;
+}

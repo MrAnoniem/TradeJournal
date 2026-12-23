@@ -1,0 +1,20 @@
+TradeJournal v4.4.6 — Kalenderheader verbeterd
+
+De kalenderheader heeft een rustige, consistente indeling op de dashboard- en Kalenderpagina.
+
+- MAANDOVERZICHT linksboven; jaarkeuze rechtsboven.
+- Weergavekeuze en aantal maandtrades links.
+- Geselecteerde maand + netto maand-P&L visueel gecentreerd.
+- Responsive indeling voor telefoon en tablet.
+- Kalenderdagen, equitygrafiek, tags en overige functionaliteiten ongewijzigd.
+
+Installatie lokaal (CMD)
+1. Pak de ZIP uit in een NIEUWE map.
+2. Kopieer je bestaande lokale .env naar deze map (niet naar Git).
+3. npm ci
+4. npm run build
+5. npm run dev
+6. Open de URL die Vite toont.
+
+Geen nieuwe Supabase-migratie. Niet naar GitHub pushen tot je lokaal hebt gecontroleerd.
+TIP: druk Ctrl+0 om Chrome naar 100% zoom terug te zetten.

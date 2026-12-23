@@ -1,0 +1,21 @@
+TradeJournal v4.4.4 — Chart hover, maandresultaat en tags
+==========================================================
+
+Wijzigingen
+- Equity-curve: hoverlijn en tooltip volgen exact de weergegeven SVG-curve,
+  ook wanneer het grafiekpaneel schaalt. Een nabijgelegen trade toont de details.
+- Beide kalenders: netto maandresultaat boven MAANDOVERZICHT / maandnaam.
+  De vier onderste statistiekkaarten blijven alleen op de Kalender-pagina.
+- Trade-editor: compacte, klikbare tagchips met kleurindicatie, selectiestatus,
+  aparte verwijderknop en een nette invoer voor nieuwe tags.
+
+Installatie
+1. Pak de flat-ZIP uit in een NIEUWE map.
+2. Kopieer uitsluitend lokaal je bestaande .env naar de nieuwe map.
+3. Voer npm ci, npm run build en npm run dev uit.
+4. Test de grafiekhover, kalender (dashboard + pagina) en tags in een trade.
+5. Plaats pas na tests de nieuwe broncode in je bestaande Git-repository.
+   Behoud daar .git en .env; kopieer node_modules en dist niet mee.
+
+Geen nieuwe SQL-migraties nodig. 007 en 008 blijven onveranderd.
+De bestaande Supabase-database wordt gebruikt: test acties met echte data zorgvuldig.

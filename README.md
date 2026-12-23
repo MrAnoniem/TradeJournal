@@ -1,4 +1,4 @@
-# TradeJournal v4.4.3
+# TradeJournal v4.4.5
 
 React + TypeScript + Vite + Supabase trade journal.
 
@@ -104,3 +104,40 @@ De laatste versie vereist nog steeds je eigen lokale `.env`, die **niet** in de 
 - No new Supabase migration for this release. Previous migrations 007 and 008
   are still needed for the corresponding features if not already applied.
 - See `docs/V4_4_3_INSTALLATIE.txt` for local verification.
+
+## v4.4.4 — Chart hover, maandresultaat en tags
+
+- De equity-curve volgt de muis/touch exact langs de getekende Bézier-lijn,
+  met correcte positie na responsive schaling en een tooltip van de dichtstbijzijnde trade.
+- Beide kalenders tonen boven de maandtitel een netto maandresultaat
+  en het aantal geregistreerde trades. De onderste vier maandstatistieken
+  blijven alleen op de volledige Kalender-pagina.
+- Trade-editor: kleinere tags met kleurstip, geselecteerde status, aparte
+  verwijderactie en nettere invoer om tags toe te voegen.
+- Geen extra SQL-migraties nodig. Zie `docs/V4_4_4_INSTALLATIE.txt`.
+
+## v4.4.5 — Kalenderresultaat & tagbevestiging
+
+- Kalenderresultaat is op dashboard en Kalender-pagina beperkt tot het netto
+  maandbedrag en het aantal trades, direct onder de maandtitel. De kalendergrid,
+  navigatie en dagvakken blijven onveranderd.
+- Bij het definitief verwijderen van een tag wordt nu binnen TradeJournal een
+  toegankelijke bevestigingsdialoog getoond (in plaats van `window.confirm`).
+  Annuleren laat de tag staan; bevestigen verwijdert alleen de tag en de koppeling
+  met trades, niet de trades zelf.
+- Geen Supabase-migratie nodig. Test lokaal voordat je naar GitHub pusht.
+- Installatie: `docs/V4_4_5_INSTALLATIE.txt`.
+
+### Kalenderkop (v4.4.5 correctie)
+
+Het label **MAANDOVERZICHT** staat linksboven in de kalenderkaart; de maandnavigatie en maand-P&L blijven op hun plek. Deze aanpassing geldt voor het dashboard en de Kalender-pagina.
+
+
+### Kalenderuitlijning (v4.4.5 correctie)
+
+Het maandresultaat staat gecentreerd onder de maand; het aantal trades staat links. `MAANDOVERZICHT` blijft boven `Weergave`. De dagvakken en overige functies zijn niet gewijzigd.
+
+
+## v4.4.6 — Kalenderheader
+
+Op Dashboard en Kalender is de bovenkant opnieuw ingedeeld. MAANDOVERZICHT linksboven, jaar rechtsboven, weergave + tradeaantal links en maandnavigatie + maand-P&L precies in het midden. De bestaande kalenderdagvakken, grafiek en tags zijn ongewijzigd. Geen nieuwe Supabase-migratie nodig.

@@ -1,0 +1,27 @@
+TradeJournal v4.4.5 — kleine UI-update
+========================================
+
+Dit is een complete, platte project-ZIP op basis van v4.4.4.
+
+Nieuw:
+- Kalender op dashboard en Kalender-pagina: alleen maand-P&L en aantal trades,
+  links uitgelijnd onder de maandnavigatie.
+- De titel MAANDOVERZICHT staat linksboven, boven de Weergave-keuzelijst. De kalenderdagen, grid en navigatie zijn ongewijzigd.
+- Definitief verwijderen van een tag: bevestiging in een TradeJournal-modal,
+  geen browser-pop-up.
+
+Veilig lokaal testen:
+1. Pak de ZIP uit in een NIEUWE map.
+2. Kopieer de bestaande .env alleen lokaal naar die map. Nooit delen of committen.
+3. Open CMD in de nieuwe map en voer uit: npm ci
+4. Controleer: npm run build
+5. Start lokaal: npm run dev
+6. Controleer beide kalenders en open de tagverwijderingsdialoog.
+   Klik eerst op Annuleren om te bevestigen dat er niets wordt gewist.
+
+Let op: lokaal is deze versie gekoppeld aan je echte Supabase-database.
+Bevestig het definitief verwijderen van een tag alleen als je die echt wilt wissen.
+
+Geen nieuwe SQL-migraties nodig (006, 007 en 008 blijven zoals ze zijn).
+Voor publicatie: kopieer de projectbron naar de bestaande Git-repository,
+maar behoud daar .git en .env; kopieer geen node_modules of dist.

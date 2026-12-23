@@ -1,0 +1,178 @@
+/* v4.4.4: synced chart hover and compact editor tags. */
+
+/* Keep hover labels tied to the SVG's actual on-screen coordinates. */
+.tj-equity-v441 .tj-equity-tooltip {
+  max-width: calc(100% - 12px);
+  will-change: left, top;
+}
+.tj-equity-v441 .tj-equity-hover-dot {
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--primary) 68%, transparent));
+}
+
+/* Selected tags are small, inline chips, never stacked checkboxes. */
+.tj-tag-editor {
+  margin: 18px 0;
+  padding: 0;
+}
+.tj-tag-editor-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.tj-tag-editor-header label {
+  margin: 0;
+  font-weight: 750;
+}
+.tj-tag-editor-header span {
+  color: var(--muted);
+  font-size: 11px;
+}
+.tj-tag-editor .tj-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.tj-tag-editor .tj-tag-item {
+  display: inline-flex;
+  align-items: stretch;
+  min-height: 35px;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface-2);
+  transition: background .15s ease, border-color .15s ease;
+}
+.tj-tag-editor .tj-tag-item:hover {
+  border-color: color-mix(in srgb, var(--tag-color) 45%, var(--border-strong));
+}
+.tj-tag-editor .tj-tag-item.is-selected {
+  border-color: color-mix(in srgb, var(--tag-color) 58%, var(--border));
+  background: color-mix(in srgb, var(--tag-color) 12%, var(--surface-2));
+}
+.tj-tag-editor .tj-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 650;
+  text-align: left;
+}
+.tj-tag-editor .tj-tag-chip[aria-pressed="true"] { color: var(--text); }
+.tj-tag-editor .tj-tag-chip span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tj-tag-editor .tj-tag-indicator {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  border: 1px solid var(--tag-color);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tag-color) 23%, transparent);
+  color: var(--text);
+}
+.tj-tag-editor .tj-tag-item:not(.is-selected) .tj-tag-indicator::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tag-color);
+}
+.tj-tag-editor .tj-tag-remove {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+}
+.tj-tag-editor .tj-tag-remove:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+  color: var(--danger);
+}
+.tj-tag-editor .tj-tag-remove:disabled { opacity: .45; cursor: wait; }
+.tj-tag-editor .tj-tag-chip:focus-visible,
+.tj-tag-editor .tj-tag-remove:focus-visible,
+.tj-tag-editor .tj-tag-add:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+.tj-tag-editor .tj-tag-empty {
+  color: var(--muted);
+  font-size: 12px;
+}
+.tj-tag-create-label {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+.tj-tag-editor .tj-tag-create {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin: 0;
+}
+.tj-tag-editor .tj-tag-create > input:first-child {
+  min-width: 0;
+  min-height: 39px;
+  flex: 1;
+  border-radius: 9px;
+}
+.tj-tag-editor .tj-tag-color {
+  display: grid;
+  place-items: center;
+  flex: 0 0 43px;
+  padding: 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--surface-2);
+  cursor: pointer;
+}
+.tj-tag-editor .tj-tag-color input {
+  width: 32px;
+  height: 29px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.tj-tag-editor .tj-tag-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 39px;
+  padding: 0 13px;
+  border: 1px solid color-mix(in srgb, var(--primary) 65%, var(--border));
+  border-radius: 9px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 750;
+}
+.tj-tag-editor .tj-tag-add:hover:not(:disabled) { filter: brightness(1.09); }
+.tj-tag-editor .tj-tag-add:disabled { opacity: .45; cursor: default; }
+.tj-tag-editor .tj-tag-error { color: var(--danger); font-size: 12px; }
+
+@media (max-width: 500px) {
+  .tj-tag-editor .tj-tag-create { flex-wrap: wrap; }
+  .tj-tag-editor .tj-tag-create > input:first-child { flex-basis: calc(100% - 51px); }
+  .tj-tag-editor .tj-tag-add { width: 100%; }
+  .tj-equity-v441 .tj-equity-tooltip { width: min(190px, 78vw); }
+}
